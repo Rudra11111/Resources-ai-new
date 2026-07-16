@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keep the Signal Going — PRAXIS AI Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1420;
+    --surface: #161D2E;
+    --surface-hover: #1D2740;
+    --line: #2A3450;
+    --amber: #FFB627;
+    --teal: #5EEAD4;
+    --text: #E7EAF0;
+    --muted: #8A93A6;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 88px 0 64px;
+    text-align: center;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow .dot{
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(255,182,39,0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(255,182,39,0.5); }
+    70%{ box-shadow: 0 0 0 8px rgba(255,182,39,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(255,182,39,0); }
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 620px;
+    margin: 0 auto 20px;
+  }
+
+  h1 span{ color: var(--teal); }
+
+  .hero-sub{
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* ---------- TRACE / SIGNAL LINE ---------- */
+  .trace{
+    position: relative;
+    padding-left: 44px;
+  }
+
+  .trace::before{
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--amber), var(--teal));
+    opacity: 0.35;
+  }
+
+  .stage{
+    margin-bottom: 56px;
+  }
+
+  .stage-head{
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .stage-node{
+    position: absolute;
+    left: -44px;
+    top: 2px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage-node::after{
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+  }
+
+  .stage:nth-child(2) .stage-node{ border-color: var(--teal); }
+  .stage:nth-child(2) .stage-node::after{ background: var(--teal); }
+  .stage:nth-child(3) .stage-node{ border-color: #C9A8FF; }
+  .stage:nth-child(3) .stage-node::after{ background: #C9A8FF; }
+
+  .stage-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .stage-title{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+  }
+
+  .stage-desc{
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-top: 6px;
+    max-width: 480px;
+  }
+
+  /* ---------- CARDS ---------- */
+  .cards{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    position: relative;
+  }
+
+  .card:hover{
+    background: var(--surface-hover);
+    border-color: var(--amber);
+    transform: translateX(4px);
+  }
+
+  .card:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .card-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .card-name{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16.5px;
+  }
+
+  .card-badge{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--bg);
+    background: var(--teal);
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .card-desc{
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .card-link{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-link .arrow{
+    transition: transform 0.18s ease;
+  }
+
+  .card:hover .card-link .arrow{
+    transform: translateX(3px);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top: 80px;
+    padding: 40px 0 60px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  footer .signal{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  footer .club{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  footer .club span{ color: var(--amber); }
+
+  @media (max-width: 520px){
+    header.hero{ padding: 64px 0 48px; }
+    .trace{ padding-left: 34px; }
+    .trace::before{ left: 8px; }
+    .stage-node{ left: -34px; width: 20px; height: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .dot{ animation: none; }
+    .card{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>PRAXIS · Post-Session Resources</div>
+    <h1>You just watched a machine learn. <span>Here's how to keep teaching it.</span></h1>
+    <p class="hero-sub">Nine free stops, in order — from poking at a model with your own hands to actually understanding what's happening inside it.</p>
+  </header>
+
+  <div class="trace">
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="stage-node"></div>
+        <div class="stage-tag">Stage 01 — Try It</div>
+        <div class="stage-title">No code. Just play.</div>
+        <p class="stage-desc">Same feeling as today's session — you'll see a model learn in front of you, live.</p>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://teachablemachine.withgoogle.com" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">Teachable Machine</span>
+            <span class="card-badge">Google</span>
+          </div>
+          <p class="card-desc">Train your own image, sound, or pose classifier in the browser using your webcam — no code, results in under 3 minutes.</p>
+          <span class="card-link">teachablemachine.withgoogle.com <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://poloclub.github.io/cnn-explainer/" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">CNN Explainer</span>
+            <span class="card-badge">Interactive</span>
+          </div>
+          <p class="card-desc">The exact CNN animation from today's session, except you control it — watch an image get broken down layer by layer.</p>
+          <span class="card-link">poloclub.github.io/cnn-explainer <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://playground.tensorflow.org" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">TensorFlow Playground</span>
+            <span class="card-badge">Interactive</span>
+          </div>
+          <p class="card-desc">Tweak a neural network's layers and weights live and watch it learn in real time. Especially satisfying if you like signals and systems.</p>
+          <span class="card-link">playground.tensorflow.org <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="stage-node"></div>
+        <div class="stage-tag">Stage 02 — Learn It</div>
+        <div class="stage-title">Structured, at your own pace.</div>
+        <p class="stage-desc">Free courses that build the actual foundation — pick one, not all three.</p>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">ML Crash Course</span>
+            <span class="card-badge">Google</span>
+          </div>
+          <p class="card-desc">Short, practical, no heavy math prerequisite. The gentlest way into real machine learning concepts.</p>
+          <span class="card-link">developers.google.com/machine-learning <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">Machine Learning Specialization</span>
+            <span class="card-badge">Audit free</span>
+          </div>
+          <p class="card-desc">Andrew Ng's course — the gold-standard introduction. Audit mode gives you every lecture free, minus the certificate.</p>
+          <span class="card-link">coursera.org — Andrew Ng <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://course.fast.ai" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">Practical Deep Learning for Coders</span>
+            <span class="card-badge">fast.ai</span>
+          </div>
+          <p class="card-desc">Code-first — you're training real models by lesson two instead of sitting through theory first.</p>
+          <span class="card-link">course.fast.ai <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="stage-node"></div>
+        <div class="stage-tag">Stage 03 — Go Deeper</div>
+        <div class="stage-title">For the genuinely curious.</div>
+        <p class="stage-desc">Watch, understand, and — if you're EC or Electrical — bring it straight into your own hardware.</p>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">Neural Networks Series</span>
+            <span class="card-badge">3Blue1Brown</span>
+          </div>
+          <p class="card-desc">The best visual explanation of how neural networks actually work — ties directly back to today's electron-to-emoji idea.</p>
+          <span class="card-link">YouTube — 3Blue1Brown <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@statquest" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">StatQuest</span>
+            <span class="card-badge">YouTube</span>
+          </div>
+          <p class="card-desc">Clear, funny explanations of the statistics and ML concepts everyone assumes you already know.</p>
+          <span class="card-link">youtube.com/@statquest <span class="arrow">→</span></span>
+        </a>
+
+        <a class="card" href="https://edgeimpulse.com" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-name">Edge Impulse</span>
+            <span class="card-badge">EC / Electrical</span>
+          </div>
+          <p class="card-desc">Train ML models that run directly on microcontrollers and sensors — the free tier is enough to bridge AI into your own coursework.</p>
+          <span class="card-link">edgeimpulse.com <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="signal">// end of transmission</div>
+    <div class="club">PRAXIS <span>·</span> Think. Build. Evolve.</div>
+    <div style="margin-top: 12px; font-size: 13px; color: var(--muted);">Curated by Rudra Joshi</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
